@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Panel Loader - Farel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      text-align: center;
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #3b82f6;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>🚀 Web Panel Loader</h1>
+  <p>Klik tombol di bawah untuk inject panel</p>
+  <button onclick="loadPanel()">Load Panel</button>
+</div>
+
+<script>
+function loadPanel() {
+  if (document.getElementById("web-panel-dev")) {
+    alert("Panel sudah aktif!");
+    return;
+  }
+
+  const s = document.createElement("script");
+  s.src = "https://cdn.universe.my.id/web-panel/latest/web-panel.js";
+  s.onload = () => {
+    alert("Panel berhasil dimuat!");
+  };
+  s.onerror = () => {
+    alert("Gagal load panel!");
+  };
+
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
